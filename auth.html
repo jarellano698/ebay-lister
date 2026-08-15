@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization code — Home Vault Lister</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem;
+    color: #1a1a1a; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #16181d; }
+    a { color: #7aa7ff; }
+    .box { background: #1f232b !important; border-color: #2c3038 !important; }
+    .note { background: #1f232b !important; border-color: #2c3038 !important; }
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .sub { color: #6b7280; margin: 0 0 2rem; }
+  .box {
+    background: #f6f7f9; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 1rem; margin: 1rem 0;
+  }
+  textarea {
+    width: 100%; box-sizing: border-box; min-height: 7rem; resize: vertical;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: .6rem; border: 1px solid #d1d5db; border-radius: 6px;
+    background: #fff; color: #1a1a1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    textarea { background: #14161a; color: #e8e8e8; border-color: #2c3038; }
+  }
+  button {
+    font: 500 14px/1 inherit; padding: .6rem 1rem; margin-top: .75rem;
+    border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #1a1a1a;
+    cursor: pointer;
+  }
+  button:hover { background: #f0f1f3; }
+  @media (prefers-color-scheme: dark) {
+    button { background: #21252d; color: #e8e8e8; border-color: #2c3038; }
+    button:hover { background: #2a2f38; }
+  }
+  .note { background: #f6f7f9; border: 1px solid #e5e7eb; border-radius: 8px; padding: .85rem 1rem; font-size: .9rem; color: #4b5563; }
+  .warn { color: #b45309; font-weight: 500; }
+  ol { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: .875rem; }
+  @media (prefers-color-scheme: dark) { footer { border-color: #2c3038; } }
+</style>
+</head>
+<body>
+
+<h1>Authorization code</h1>
+<p class="sub" id="sub">Reading the code from the address bar…</p>
+
+<div id="result"></div>
+
+<div class="note">
+  This page runs entirely in your browser. The code is read from the URL and shown to you —
+  it is never sent anywhere. Authorization codes expire in a few minutes, so paste it into the
+  setup script promptly. If it expires, just run the consent link again.
+</div>
+
+<footer><a href="index.html">← Home Vault Lister</a></footer>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code');          // URLSearchParams decodes automatically
+  var error = params.get('error');
+  var sub = document.getElementById('sub');
+  var out = document.getElementById('result');
+
+  if (error) {
+    sub.textContent = 'eBay returned an error.';
+    out.innerHTML = '<div class="box"><p class="warn">' + escapeHtml(error) +
+      '</p><p>' + escapeHtml(params.get('error_description') || '') +
+      '</p><p>Run the consent link again from the setup script.</p></div>';
+    return;
+  }
+
+  if (!code) {
+    sub.textContent = 'No authorization code in this URL.';
+    out.innerHTML = '<div class="box"><p>This page only has something to show when eBay sends you here ' +
+      'after you approve access. Start the setup script and follow its consent link.</p></div>';
+    return;
+  }
+
+  sub.textContent = 'Access granted. Copy this code into the setup script.';
+  out.innerHTML =
+    '<div class="box">' +
+      '<textarea id="code" readonly spellcheck="false"></textarea>' +
+      '<button id="copy" type="button">Copy code</button>' +
+    '</div>' +
+    '<ol>' +
+      '<li>Click <strong>Copy code</strong>.</li>' +
+      '<li>Switch back to the terminal running the setup script.</li>' +
+      '<li>Paste it at the prompt and press Enter.</li>' +
+    '</ol>';
+
+  document.getElementById('code').value = code;
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var ta = document.getElementById('code');
+    var btn = this;
+    ta.select();
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

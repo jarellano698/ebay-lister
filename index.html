@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Vault Lister</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem;
+    color: #1a1a1a; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #16181d; }
+    a { color: #7aa7ff; }
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .sub { color: #6b7280; margin: 0 0 2rem; }
+  h2 { font-size: 1rem; margin: 2rem 0 .5rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: .875rem; }
+  @media (prefers-color-scheme: dark) { footer { border-color: #2c3038; } }
+</style>
+</head>
+<body>
+
+<h1>Home Vault Lister</h1>
+<p class="sub">A personal tool for listing household items on eBay.</p>
+
+<p>This is a single-user utility. It reads a folder of photos and a description from its owner's own computer and creates the corresponding eBay listing through the eBay Sell APIs. There is no website to sign up for, no service offered to anyone else, and no shared installation.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li>Uploads the owner's own item photos to eBay Picture Services</li>
+  <li>Creates and publishes listings for the owner's own items</li>
+  <li>Records the resulting listing IDs in the owner's local notes</li>
+</ul>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>Collect or store information about any other eBay user</li>
+  <li>Offer any service, account, or interface to third parties</li>
+  <li>Reprice listings against other marketplaces or automate purchasing</li>
+</ul>
+
+<p><a href="privacy.html">Privacy policy</a></p>
+
+<footer>Personal project. Not affiliated with or endorsed by eBay Inc.</footer>
+
+</body>
+</html>
